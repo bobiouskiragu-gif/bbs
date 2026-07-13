@@ -1,0 +1,222 @@
+/* ==========================================================================
+   1. GLOBAL RESET & BASE STYLES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9; /* Clean, light gray background */
+    color: #333333;
+    padding-bottom: 60px; /* Leaves room so content doesn't hide behind floating button */
+}
+
+/* ==========================================================================
+   2. HEADER / LOGO SECTION
+   ========================================================================== */
+.main-header {
+    background-color: #1a1a1a; /* Modern elegant dark background */
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.main-header h1 {
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+.main-header h1 span {
+    color: #c5a880; /* Premium gold accent color for fashion branding */
+}
+
+.main-header p {
+    font-size: 14px;
+    color: #b3b3b3;
+    margin-top: 5px;
+}
+
+/* ==========================================================================
+   3. CONTAINER & SECTION TITLE
+   ========================================================================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 15px;
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 20px;
+    text-align: center;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: #c5a880;
+}
+
+/* ==========================================================================
+   4. MOBILE-FIRST RESPONSIVE GRID (The Brains of the Layout)
+   ========================================================================== */
+.product-grid {
+    display: grid;
+    /* On mobile, this defaults to 1 column. 
+       When screen reaches 250px+, it automatically spawns matching multiple columns! */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* ==========================================================================
+   5. PREMIUM PRODUCT CARD STYLING
+   ========================================================================== */
+.product-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    position: relative; /* Essential for badging ribbons to stick inside */
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Subtle lift animation on laptop hover */
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Image Wrapper */
+.product-image {
+    width: 100%;
+    height: 280px; /* Fixed height ensures uniform grid alignment */
+    background-color: #eaeaea;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Prevents image from stretching or compressing uglily */
+}
+
+/* Product Text & Buttons Container */
+.product-info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Pushes bottom buttons to align uniformly */
+}
+
+.product-info h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #222222;
+}
+
+.product-info .price {
+    margin-bottom: 15px;
+}
+
+/* Pricing typography layout rules */
+.old-price {
+    text-decoration: line-through;
+    color: #888888;
+    font-size: 14px;
+    margin-right: 8px;
+}
+
+.new-price {
+    color: #e63946; /* Vibrant crimson for the deal price */
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Premium Checkout Action Link Button */
+.buy-btn {
+    display: block;
+    text-align: center;
+    background-color: #25d366; /* Trusted M-Pesa theme green */
+    color: #ffffff;
+    padding: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    font-size: 15px;
+    margin-top: auto; /* Aligns all buttons at the bottom of cards perfectly */
+    box-shadow: 0 3px 6px rgba(37, 211, 102, 0.2);
+    transition: background-color 0.2s ease;
+}
+
+.buy-btn:hover {
+    background-color: #128c7e; /* Darker green on hover focus */
+}
+
+/* ==========================================================================
+   6. DYNAMIC BADGE RIBBONS
+   ========================================================================== */
+.badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #ffffff;
+    border-radius: 3px;
+    z-index: 5;
+    text-transform: uppercase;
+}
+
+.badge.sale { background-color: #e63946; }
+.badge.new { background-color: #0077b6; }
+
+/* ==========================================================================
+   7. FOOTER STRUCTURE
+   ========================================================================== */
+.main-footer {
+    background-color: #1a1a1a;
+    color: #888888;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 13px;
+    margin-top: 40px;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   8. FLOATING WHATSAPP ASSISTANT BUTTON
+   ========================================================================== */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #075e54;
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    z-index: 100; /* Stays above every single product card layer */
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.05); /* Slight enlargement interaction effect */
+}
